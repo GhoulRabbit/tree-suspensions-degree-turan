@@ -1,0 +1,787 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Tree suspensions and the failure of transfer for degree Turán densities},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\co}{\delta_{\mathrm{co}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\B}{\operatorname{Bin}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Tree suspensions and the failure of transfer\\for degree Turán densities\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We disprove Conjecture 4.1 of Ai, Ding, Liu and Yang on the
+degree Turán density of a tree suspension. For every fixed
+\(\ell\ge2\) and tree depth \(j\ge1\), in all sufficiently large
+uniformities two inputs of \(\ell\)-degree density zero give
+outputs separated by a positive constant. We determine the
+asymptotic supremum of the output at every attainable input density,
+with a uniform relative error for its distance from one. At depth
+one the supremum tends to \(1/(2-\beta)\) for input density
+\(\beta\). A sequential exposure argument gives the upper bound
+and proves the conjectured formula exactly whenever the number of
+padding vertices is less than \(\ell\). For the lower bound we
+construct a single forbidden hypergraph whose copies must meet
+each of a prescribed collection of unions of vertex classes.
+
+\section{Degree densities under tree suspension}\label{sec:intro}
+
+Consider the following operation on a \(k\)-uniform hypergraph
+\(F\). Start with two disjoint copies of \(F\). For every pair
+\(x,y\) with one vertex in each copy, add another copy of \(F\).
+For every vertex \(z\) in this new copy, complete \(x,y,z\) to an
+edge using \(k-3\) fresh vertices. This is the depth-one tree
+suspension with two roots of Ai, Ding, Liu and Yang~\cite{ADLY}.
+Suppose that positive minimum pair degree, however small a fraction
+of its maximum, forces \(F\) in large hypergraphs. What fraction
+forces the suspension?
+
+The conjecture in~\cite[Conjecture 4.1]{ADLY} predicts the same
+answer for all such \(F\), tending to
+\(e^{1-\sqrt{3}}=0.48092\ldots\) as \(k\) grows. We prove that
+the largest possible answer tends to \(1/2\), while the answer for
+a single edge stays bounded away from \(1/2\). The distinction
+comes from the requirement that \emph{every} pair of vertices
+across the two root copies must admit the extension. We can make
+the pairs that fail this requirement rare, yet force every two
+copies to encounter one.
+
+\subsection{The operation and the proposed formula}
+
+For an \(n\)-vertex \(k\)-graph \(H\), write \(\delta_\ell(H)\)
+for the minimum, over the \(\ell\)-sets of vertices, of the number
+of edges containing the set. For a fixed \(k\)-graph \(F\) with
+at least one edge put
+\[
+ \pi_\ell(F)=\lim_{n\to\infty}
+ \max_{H\text{ is }F\text{-free},\ |V(H)|=n}
+ \frac{\delta_\ell(H)}{\binom{n-\ell}{k-\ell}}.
+\]
+We use the usual limit for minimum degrees~\cite{LM}. Write
+\(\Pi_\ell^k\) for the set of these values over single finite
+\(F\). All hypergraphs are simple. Throughout,
+\[
+  1\le\ell<k,\qquad s=k-\ell,\qquad
+  0\le t<s,\qquad j=s-t.
+\]
+
+We recall the construction of~\cite[Definitions 2.1 and 2.3]{ADLY}.
+A choice tree of depth one is a copy of \(F\) with each vertex
+regarded as a branch of length one. At depth \(j>1\), take a copy
+of \(F\) and attach to every vertex its own disjoint choice tree of
+depth \(j-1\). A branch chooses a vertex in the first copy and
+continues along any branch in the tree at that vertex.
+The tree suspension
+\(\T_{\ell,t}^{(k)}(F)\) has \(\ell\) disjoint root copies of
+\(F\). For each transversal, consisting of one vertex from each
+root copy, take a fresh choice tree of depth \(j\). Join the
+transversal to each branch of its tree and add a private set of
+\(t\) new vertices to obtain a \(k\)-edge. All edges of all copies
+of \(F\) are also included. We write
+\[
+ \tau_{\ell,s,j}(F)=\pi_\ell\bigl(\T_{\ell,s-j}^{(\ell+s)}(F)\bigr).
+\]
+In particular \(j\) counts the successive choices and \(t\)
+counts the vertices used for padding.
+
+For a random variable with the binomial law \(\B(s,b)\) put
+\[
+ G_{s,r}(b)=\Prb\{\B(s,b)<r\}.
+\]
+Thus \(G_{s,r}=1\) for \(r>s\). Given \(\beta=\pi_\ell(F)\),
+define two numbers by
+\begin{align}
+ \LL_{\ell,s,j}(\beta)
+  &=\max_{0\le b\le1}\min\{G_{s,j}(b),\
+         G_{s,j+\ell}(b)-(1-\beta)(1-b)^s\},\label{eq:lo}\\
+ \U_{s,j}(\beta)
+  &=\max_{0\le b\le1}\min\{G_{s,j}(b),\
+          1-(1-\beta)(1-b)^s\}.\label{eq:up}
+\end{align}
+The two-part lower construction in~\cite[Lemma 2.5]{ADLY}
+gives \(\LL\). The conjecture there asserts equality with \(\LL\)
+for every \(F\). To see the optimizing parameters, put
+\(z=b/(1-b)\). The two crossing equations are respectively
+\begin{equation}\label{eq:cross}
+ \sum_{i=j}^{\min(s,j+\ell-1)}\binom{s}{i}z^i=1-\beta,
+ \qquad
+ \sum_{i=j}^{s}\binom{s}{i}z^i=1-\beta .
+\end{equation}
+Each has a unique positive solution. In~\eqref{eq:lo} the second
+entry increases up to the crossing. Indeed, in the variable \(z\)
+its derivative has the sign of
+\(1-\beta-\binom{s-1}{j+\ell-1}z^{j+\ell-1}\),
+with the binomial coefficient taken as zero outside its range.
+The first equation of~\eqref{eq:cross} gives the assertion.
+Beyond the crossing the first entry decreases. In~\eqref{eq:up}
+the second entry increases throughout.
+
+\begin{theorem}\label{th:finite}
+For every \(F\) as above,
+\[
+ \LL_{\ell,s,j}(\pi_\ell(F))\le \tau_{\ell,s,j}(F)
+                  \le \U_{s,j}(\pi_\ell(F)).
+\]
+In particular Conjecture 4.1 of~\cite{ADLY} holds for all \(t<\ell\).
+\end{theorem}
+
+Here the two equations coincide precisely when \(t<\ell\).
+Ai, Ding, Liu and Yang proved equality with the lower construction
+for \(t=0\), for \(t=s-1\) when \(\ell\ge s\), and for
+\(t=s-1\) when \(\ell=1\)~\cite[Theorems 2.6, 2.9 and 2.10]{ADLY}.
+Their motivation included building new densities by iteration.
+Xiao and Yang have since proved realization results for number
+fields and denseness results for single degree spectra
+\cite{Fields,Dense}. Here we study the specified operation on
+the input hypergraph itself.
+
+\subsection{The largest output at a fixed density}
+
+For \(\beta\in\Pi_\ell^{\ell+s}\) put
+\[
+ M_{\ell,s,j}(\beta)=
+ \sup\{\tau_{\ell,s,j}(F): \pi_\ell(F)=\beta\}.
+\]
+The supremum allows \(F\) to vary with \(s\). We keep the input
+density exact at each uniformity.
+
+\begin{theorem}\label{th:env}
+Fix \(\ell\ge2\) and \(j\ge1\). As \(s\to\infty\), uniformly for
+\(\beta\in\Pi_\ell^{\ell+s}\),
+\begin{equation}\label{eq:rate}
+ 0\le \U_{s,j}(\beta)-M_{\ell,s,j}(\beta)
+       \le O_{\ell,j}\bigl((1-\beta)(\log s)^{1-\ell}\bigr).
+\end{equation}
+If \(\beta_s\in\Pi_\ell^{\ell+s}\) tends to \(\beta\in[0,1]\),
+then
+\[
+ M_{\ell,s,j}(\beta_s)\longrightarrow
+ U_j(\beta)=e^{-c}\sum_{i=0}^{j-1}\frac{c^i}{i!},
+ \qquad \sum_{i=j}^{\infty}\frac{c^i}{i!}=1-\beta,\quad c\ge0.
+\]
+In particular \(U_1(\beta)=1/(2-\beta)\).
+\end{theorem}
+
+For fixed \(\beta<1\), the value predicted by the conjecture has
+the same limiting expression with the sum defining \(c\) cut off
+at \(j+\ell-1\). This makes \(c\) strictly larger and the output
+strictly smaller. Already \(\beta=0\) gives counterexamples in
+every fixed pair of parameters \(\ell\ge2,\ j\ge1\) for all
+sufficiently large \(s\). Section~\ref{sec:explicit} gives
+numerical parameters for one finite example.
+
+\begin{theorem}\label{th:sep}
+For each fixed \(\ell\ge2\) and \(j\ge1\), there is
+\(\eta_{\ell,j}>0\) such that, for all sufficiently large \(s\),
+there is an \((\ell+s)\)-graph \(F_s\) with \(\pi_\ell(F_s)=0\)
+and
+\[
+ \tau_{\ell,s,j}(F_s)
+ \ge \tau_{\ell,s,j}(E_{\ell+s})+\eta_{\ell,j},
+\]
+where \(E_k\) consists of a single edge.
+\end{theorem}
+
+Thus in these parameters no function of \(\pi_\ell(F)\) alone
+gives the suspension density for all inputs. The proof for
+\(E_k\) draws the root edges at random. A failed transversal
+then forces a positive density of missing edges meeting the
+complement of a large independent set. The examples that approach
+the upper bound use many more vertices to force a failed
+transversal.
+
+\section{Sequential exposure in a link}\label{sec:skip}
+
+We first record the reduction to homomorphisms. A homomorphism
+maps each edge to an edge, so it is injective on each individual
+edge. Write \(P\to H\) if such a map exists. For the proof of
+an upper bound on \(\pi_\ell(P)\) we may assume \(P\not\to H\).
+
+Here are details of this standard reduction. Suppose a density
+\(d\) is an asymptotic upper bound for hosts with \(P\not\to H\).
+If arbitrarily large \(P\)-free hosts had normalized minimum degree
+at least \(d+2\eps\), a uniform sample of \(m\) vertices would have
+normalized minimum degree at least \(d+\eps\) with probability at
+least \(1/2\), for a sufficiently large fixed \(m\). Indeed,
+condition on the locations and identities of an \(\ell\)-set in
+the sample. Its normalized degree has the host value in expectation.
+An exchange of one of the remaining sampled vertices changes the
+fraction by at most \(s/(m-\ell)\). Exposing the sample without
+replacement and coupling two choices by a transposition gives the
+same bound on the martingale differences. The exponential tail
+bound and a union bound over the \(\binom m\ell\) choices give
+the claim. Choose \(m\) large enough that every such sample admits
+a homomorphism from \(P\). One of the finitely many image graphs
+\(J\) therefore has \(\Omega(n^{|V(J)|})\) labeled copies along
+a subsequence, by counting extensions to the sample. Partitioning
+the host at random into \(|V(J)|\) parts retains a positive
+fraction with vertices in the prescribed parts. The partite
+hypergraph of these copies contains a complete partite hypergraph
+with \(|V(P)|\) vertices in every part by Erdős's
+theorem~\cite{Erdos}. This supplies a blow-up of \(J\) containing
+\(P\), a contradiction. In particular we may take hosts with
+\(P\not\to H\) and normalized minimum degree tending to
+\(\pi_\ell(P)\).
+
+Fix a host \(H\) of order \(n\) and put
+\[
+ u=\max\{|A|/n:H[A]\text{ contains no copy of }F\},
+ \qquad b=1-u.
+\]
+In this definition a copy is injective. For a transversal
+candidate \(R\), an \(\ell\)-set in \(H\), call an ordered list of
+\(j\) vertices good if together with \(R\) it lies in an edge,
+with all \(\ell+j\) positions distinct. Recursively a shorter
+list is good if the vertices that can be appended to give a good
+list span a copy of \(F\). All other lists are bad. Call \(R\)
+good or bad according to its empty list.
+
+A good \(R\) admits the required choice tree and all its connecting
+edges under a homomorphism. At each stage use a copy witnessing
+goodness and at each leaf choose any completion. The use of
+homomorphisms permits these choices to be made independently.
+Consequently if the suspension has no homomorphism to \(H\),
+every \(\ell\) disjoint copies of \(F\) have a bad transversal.
+
+\begin{lemma}\label{lem:scan}
+Let \(R\) be bad. Among \(m\) independent uniform vertices of
+\(H\), with probability at least
+\(1-G_{m,j}(b)\) one can select, in order, \(j\) positions forming
+a bad list. On this event no edge can contain \(R\) and all the
+sampled positions as distinct vertices. In particular
+\[
+ \frac{s!\,d_H(R)}{n^s}\le G_{s,j}(b).
+\]
+\end{lemma}
+
+\begin{proof}
+Scan the draws from left to right, starting with the empty list.
+Append a vertex when the resulting list is bad. Otherwise discard
+that draw and continue from the same list. Stop upon retaining
+\(j\) vertices. Before stopping, the set of vertices that would be
+discarded spans no copy of \(F\), by the definition of a bad
+list. Thus the conditional probability of retention is at least
+\(b\) at every step. To couple this with independent trials, use
+a fresh uniform variable on \([0,1]\) to decide retention, then
+draw uniformly in the indicated set. Every trial with uniform
+variable at most \(b\) before stopping retains a vertex.
+Reaching length \(j\) excludes every completion. At \(m=s\) the
+probability of an ordered completion is \(s!\,d_H(R)/n^s\),
+which proves the last assertion.
+\end{proof}
+
+The distinction between discarding a draw and abandoning the
+entire trial matters when \(t>0\). At \(j=2\), for example, after
+one retention the process may discard several vertices and still
+use a later vertex to certify failure. This gives the binomial
+tail with all \(s\) trials.
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Take a sequence of hosts with no homomorphism from the suspension,
+with normalized minimum degree tending to its density. Pass to a
+subsequence on which \(u\) converges and use \(u,b\) also for the
+limits. If \(u>0\), the induced graph on a largest \(F\)-free set
+has an \(\ell\)-set of internal degree at most
+\((\beta+o(1))\binom{un-\ell}{s}\), using the actual fraction
+in each host. Allowing all completions outside the set gives
+\begin{equation}\label{eq:internal}
+ \lim \frac{s!\,\delta_\ell(H)}{n^s}
+       \le 1-(1-\beta)u^s .
+\end{equation}
+This holds also for \(u=0\). When \(u=1\) the right side is
+\(\beta\le\U_{s,j}(\beta)\), as is seen by taking \(b=0\)
+in~\eqref{eq:up}. When \(u<1\), deleting any bounded number of
+vertices leaves a copy of \(F\). Take \(\ell\) disjoint copies
+and apply Lemma~\ref{lem:scan} at a bad transversal. Together
+with~\eqref{eq:internal} this gives the upper bound.
+
+For completeness, split the vertices into \(A,B\) with limiting
+fractions \(1-b,b\). Use an \(F\)-free graph of asymptotically
+optimal minimum degree inside \(A\). Add all sets of size \(k\)
+with between one and \(j+\ell-1\) vertices in \(B\). If a
+suspension were present, each root copy would meet \(B\).
+Choose a transversal in \(B\), and then a vertex in \(B\) at
+every successive copy down its choice tree. The resulting
+connecting edge would have at least \(j+\ell\) vertices in \(B\).
+For an \(\ell\)-set inside \(A\), the limiting lower bound on
+the normalized degree is
+\(G_{s,j+\ell}(b)-(1-\beta)(1-b)^s\).
+For an \(\ell\)-set meeting \(B\) it is \(G_{s,j}(b)\), attained
+by sets inside \(B\). This proves the lower bound of
+\cite[Lemma 2.5]{ADLY}. When \(t<\ell\) we have \(j+\ell>s\),
+and the two bounds agree.
+\end{proof}
+
+\section{Forcing a common mark}\label{sec:common}
+
+For the rest of the paper \(\ell\ge2\). The two bounds differ
+because an \(\ell\)-set inside \(A\) in the two-part construction
+loses every completion with \(j+\ell\) or more vertices in \(B\).
+We will arrange that different transversals encounter different
+obstructions. A fixed transversal can still lose a large fraction
+of its completions, but a random completion of a different
+\(\ell\)-set will rarely encounter that obstruction.
+
+Here is the idea for two roots and depth one. Use \(2f-1\) possible
+marks, with many vertices unmarked. Force every copy of the input
+to use at least \(f\) different marks. Any two copies then have a
+common mark \(i\). Forbid an edge containing two vertices of mark
+\(i\) and a further vertex from a specified set of \(f\) marks.
+This blocks the extension at that pair. In a random edge repeated
+marks are rare. It remains to force the copies to see so many
+marks without making every edge meet many marked classes.
+
+\subsection{A family of link conditions}
+
+We use an auxiliary \(s\)-graph \(L\), where \(s\ge2\). There are
+two choices. The first is one edge, with parameter \(p=0\).
+For the second, take \(h+1\) vertices, called the core, and
+complete each pair to an \(s\)-edge with its own \(s-2\) new
+vertices. Write \(L=L_{s,h}\) and
+\[
+ p=p_{s,h}=\frac{(h)_s}{h^s},\qquad
+ (a)_r=a(a-1)\cdots(a-r+1),\qquad h\ge s .
+\]
+An \(s\)-graph with more than \((p+\eps)n^s/s!\) edges contains
+\(L\) for all sufficiently large \(n\). To see this for the
+second choice, remove all edges containing a pair whose degree in
+the original graph is at most \(C n^{s-3}\), for a fixed
+\(C>|V(L)|\). For \(s=2\) no present pair is removed once \(n>C\).
+In all cases the cost is \(O(n^{s-1})\). If the graph of remaining
+covered pairs contains a clique on \(h+1\) vertices, the original
+degrees allow us to complete its pairs greedily, avoiding the
+other core vertices and the vertices already used. Each forbidden
+vertex rules out at most \(n^{s-3}\) choices for \(s\ge3\).
+
+Otherwise the remaining \(s\)-edges are \(s\)-cliques in a graph
+of clique number at most \(h\). For clarity, assign mass \(1/n\)
+to every vertex and sum the products of the masses over all
+\(s\)-cliques. If two nonadjacent vertices have positive mass,
+moving their combined mass to one of them can preserve or increase
+the sum, by linearity. Repeat until the support is a clique.
+On at most \(h\) vertices the elementary symmetric sum is at most
+\(\binom hs/h^s\), by averaging pairs of masses after padding by
+zeros. This proves the bound. Conversely the \(s\)-sets with
+distinct colors in a balanced \(h\)-coloring have limiting
+density \(p\) and avoid \(L_{s,h}\), since core vertices must
+have pairwise distinct colors.
+
+Let \(D\) be a positive integer and put
+\(q=(\ell-1)D+1\). Start \(P=P(D,L)\) with \(q\) disjoint
+\(k\)-edges. For every \(\ell\)-set \(R\) of their \(qk\)
+vertices, add a private copy of \(L\) and all \(k\)-edges obtained
+by adjoining \(R\) to its \(s\)-edges. Only these joined edges
+and the initial edges are edges of \(P\).
+
+\begin{lemma}\label{lem:input}
+We have \(\pi_\ell(P)\le p\). If \(G\) is a \(k\)-graph with
+\(\pi_\ell(G)=\beta\ge p\), the disjoint union
+\(F=P\sqcup G\) satisfies \(\pi_\ell(F)=\beta\).
+\end{lemma}
+
+\begin{proof}
+Above \(p\) by any fixed margin, choose the initial edges
+greedily. Each required link still has density above \(p\)
+after deleting the bounded number of previously used vertices.
+The preceding calculation supplies the private copies in turn.
+The density of a disjoint union is the maximum of the densities
+of its components by the same bounded-deletion argument.
+\end{proof}
+
+For zero input density we simply take \(P(D,E_s)\). To obtain
+a uniform approximation at other densities we need only the
+following elementary mesh estimate.
+
+\begin{lemma}\label{lem:mesh}
+For \(s\ge2\) and \(0\le\beta<1\), one of the two choices gives
+\(0\le\beta-p\le O(s^{-2})\) with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+The sequence \(p_{s,h}\) increases to one. Its first term is
+at most \(\exp(-(s-1)/2)\), using \(1-y\le e^{-y}\) in the
+product. For \(s\le h<2s\) the same exponential estimate at
+\(2s\) bounds the gaps. For real \(y\ge2s\) the derivative of
+\(p_{s,y}\) is
+\[
+ p_{s,y}\sum_{i=0}^{s-1}\frac{i}{y(y-i)}
+ \le \frac{s^2}{y^2}\exp\left(-\frac{s(s-1)}{2y}\right)
+ =O(s^{-2}).
+\]
+Choose the largest available value at most \(\beta\), allowing
+zero.
+\end{proof}
+
+\subsection{The host}
+
+Fix \(f\ge2\), set \(m=\ell(f-1)+1\), and let
+\(\C=\binom{[m]}f\), \(N=|\C|\). Choose \(0<b<1\) with
+\(mb/f\le1/2\). Give each of the \(m\) marks its own class
+of mass \(b/f\). In the unmarked part take disjoint test classes
+\(X_C\), one for each \(C\in\C\), each of mass \(1/(2N)\).
+Split each \(X_C\) equally into \(D\) cells. Any leftover vertices
+are unmarked and outside the test classes. If \(L=L_{s,h}\),
+give vertices an independent uniform auxiliary color from
+\([h]\), splitting every class or cell in the prescribed
+proportions. For each \(i\in[m]\) fix \(C_i\in\C\) containing
+\(i\). We count marks with multiplicity unless we specify
+distinct marks.
+
+For each fixed set of parameters take arbitrarily large vertex
+sets with these limiting proportions. Include exactly those
+\(k\)-sets satisfying the following three conditions.
+\begin{enumerate}
+\item The set meets \(X_C\) for every \(C\in\C\).
+\item For every \(\ell\)-subset \(R\) in a common cell of \(X_C\),
+the set contains a mark in \(C\) or the \(s\) vertices outside
+\(R\) have pairwise distinct auxiliary colors. For \(L=E_s\)
+omit the color alternative.
+\item For every \(\ell\)-subset \(R\) of common mark \(i\),
+fewer than \(j\) vertices outside \(R\) carry marks in \(C_i\).
+\end{enumerate}
+Denote the resulting host by \(H\). Condition 2 applies only
+when the vertices are in a common \emph{cell}. This makes
+additional tests rare in a random completion, even though
+condition 1 is imposed on every edge.
+
+\begin{lemma}\label{lem:avoid}
+If a \(k\)-graph \(F\) contains \(P(D,L)\), then \(H\) contains
+no copy of \(\T_{\ell,s-j}^{(\ell+s)}(F)\).
+\end{lemma}
+
+\begin{proof}
+Fix a copy of \(P(D,L)\) and \(C\in\C\). Select a vertex of
+\(X_C\) from each initial edge. Some \(\ell\) of the selected
+vertices belong to a common cell. Call their set \(R\). If the
+copy has no mark from \(C\), condition 2 precludes the attached
+edge in the case \(L=E_s\). In the other case it forces every
+edge of the attached \(L_{s,h}\) to be rainbow. This would give
+\(h+1\) pairwise distinct colors on its core.
+
+Thus every copy of \(F\) misses at most \(f-1\) marks. Since
+\(m>\ell(f-1)\), the root copies of any proposed suspension have
+a common mark \(i\). Choose the transversal of that mark. At
+each of the \(j\) successive copies along its tree we may
+choose a vertex with a mark in \(C_i\). The edge connecting the
+resulting branch to the transversal violates condition 3.
+\end{proof}
+
+\subsection{The degree estimate}
+
+Put \(x=sb\). We use independent draws from the vertex classes
+for the \(s\) remaining positions of an edge. For each fixed
+choice of parameters the probabilities so obtained are the
+limiting normalized degrees at the specified root types, since
+sampling without replacement has the same limit. Set
+\[
+ E=N e^{-s/(2N)}+\frac{(s+\ell)^2}{D}.
+\]
+The first term bounds the chance of missing any test class.
+The second bounds the chance that a new draw falls in the same
+test cell as a root vertex or an earlier draw.
+
+\begin{lemma}\label{lem:degrees}
+Assume \(x\) is bounded by a constant depending only on
+\(\ell,j\). At a root of \(\ell\) vertices in the same test
+cell the limiting degree fraction is at least
+\begin{equation}\label{eq:test}
+ 1-(1-p)(1-b)^s - E
+        - O_{\ell,j}(x^j f^{1-\ell}).
+\end{equation}
+At a root of common mark the bound is
+\begin{equation}\label{eq:mark}
+ G_{s,j}(b)-E-O_{\ell,j}(x^j f^{1-\ell}).
+\end{equation}
+At every other root the bound is
+\begin{equation}\label{eq:other}
+ 1-E-O_{\ell,j}(x^j/f).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apart from the events of total probability at most \(E\),
+only the root itself can trigger condition 2. When it does, the
+probability of satisfying its requirement, before the other
+restrictions, is the first term of~\eqref{eq:test}, by the
+independence of the auxiliary colors. A root of mark \(i\)
+satisfies its own requirement with probability \(G_{s,j}(b)\).
+Replacing members of the root by other vertices of mark \(i\)
+does not change the count of \(C_i\) outside the chosen
+\(\ell\)-set.
+
+Suppose a mark \(a\) occurs \(r<\ell\) times in the root.
+A violation of condition 3 for \(a\) requires \(\ell-r\) new
+occurrences of \(a\). It requires at least \(j\) new positions
+marked in \(C_a\) in total, since at most \(\ell\) of the
+\(\ell+j\) required positions are in the root. With
+\(v=\ell-r\) and \(w=\max\{j-v,0\}\), its probability is at most
+\[
+ \binom{s}{v}\binom{s-v}{w}(b/f)^v b^w
+ \le \frac{x^{v+w}}{v!\,w!\,f^v}
+ = O_{\ell,j}(x^j f^{-v}).
+\]
+The last bound uses \(v+w\ge j\) and bounded \(x\). There are
+at most \(m\) marks with \(r=0\), and at most \(\ell\) marks
+with \(0<r<\ell\). The latter can occur only at a root
+of the third type in the statement. Summing gives all three
+bounds.
+\end{proof}
+
+\section{The uniform upper envelope}\label{sec:envelope}
+
+\begin{proof}[Proof of Theorem~\ref{th:env}]
+Take the maximizing \(b\) in~\eqref{eq:up}, set \(x=sb\) and
+write \(U=\U_{s,j}(\beta)\). Uniformly in \(\beta\), for all
+large \(s\),
+\begin{equation}\label{eq:scale}
+ x=O_j(1),\qquad
+ x^j\asymp_j 1-\beta,\qquad
+ 1-U=(1-\beta)(1-b)^s\asymp_j 1-\beta.
+\end{equation}
+Indeed, the term of degree \(j\) in the second equation
+of~\eqref{eq:cross} bounds \(x^j\) by \(O_j(1-\beta)\).
+Conversely the full sum is at most
+\(\sum_{i\ge j}(sz)^i/i!=O_j(x^j)\), since
+\(sz=x/(1-b)\) is bounded.
+
+Take \(f=\lfloor(\log_2 s)/(2\ell)\rfloor\). If
+\(x\le f^{1-\ell}\), the fact that the suspension contains its
+input gives
+\[
+ U-M_{\ell,s,j}(\beta)
+ \le U-\beta
+ =(1-\beta)\bigl(1-(1-b)^s\bigr)
+ \le (1-\beta)x.
+\]
+Otherwise \(1-\beta\) is bounded below by a constant times
+\(f^{-j(\ell-1)}\). Consequently \(s^{-2}\) is
+\(o((1-\beta)f^{1-\ell})\) uniformly in this case.
+
+Use \(D=s^4\). The parameters of Section~\ref{sec:common}
+satisfy \(mb/f\le1/2\) for large \(s\) and
+\(N\le2^m\le\sqrt{s}\), so \(E=O_\ell(s^{-2})\).
+Take a graph \(G\) with density \(\beta\), choose \(p\) from
+Lemma~\ref{lem:mesh}, and use \(F=P(D,L)\sqcup G\). Its density
+is exactly \(\beta\) by Lemma~\ref{lem:input}. The host avoids
+its suspension by Lemma~\ref{lem:avoid}. In~\eqref{eq:test}
+the first term differs from \(U\) by at most \(\beta-p\),
+and in~\eqref{eq:mark} the first term equals \(U\). Thus these
+roots give at least
+\[
+ U-O_{\ell,j}\bigl((1-\beta)f^{1-\ell}\bigr).
+\]
+The error subtracted from one in~\eqref{eq:other} is
+\(o(1-\beta)\), so those roots have degree fraction at least
+\(U\) by~\eqref{eq:scale}. This proves~\eqref{eq:rate}.
+
+For the limit, along any convergent subsequence of \(x\) the
+second equation in~\eqref{eq:cross} tends to
+\(\sum_{i=j}^\infty c^i/i!=1-\beta\), by the exponential
+majorant just used. The nonnegative solution is unique.
+The binomial probabilities in \(G_{s,j}\) now tend to the
+corresponding Poisson probabilities. The same calculation with
+the first equation yields the truncated sum for the conjectured
+value.
+\end{proof}
+
+\subsection{A finite counterexample}\label{sec:explicit}
+
+Take \(\ell=2,\ j=1,\ s=30\,000\,000,\ f=11,\ D=s^4\),
+\(b=0.704/s\), and \(F=P(D,E_s)\). Place the \(21\) marks on
+a cycle, and let \(C_i\) consist of \(i\) and the five nearest
+marks on each side. We give the numerical margins to make the
+strict inequality independent of asymptotic constants.
+
+Here \(N=\binom{21}{11}=352\,716\), so \(E<10^{-6}\).
+Write \(a=(1-b)^s\). The bounds
+\(-b/(1-b)\le\log(1-b)\le-b\) give
+\(0.494<a<0.495\).
+For an unmarked root the chance of a violation for one specified
+mark through the fresh draws is at most
+\[
+ \binom{s}{2}(b/11)^2\bigl(1-(1-b)^{s-2}\bigr)
+ \le \frac{0.704^2}{242}\,0.506<0.001037 .
+\]
+A test root therefore has degree fraction at least
+\(1-a-E-21\cdot0.001037>0.483\).
+For a root of mark \(i\) the first requirement on marks leaves
+fraction \(a\) and excludes all fresh marks in \(C_i\).
+For each of the ten remaining marks \(v\) we have
+\(i\notin C_v\) by symmetry. The preceding bound on a violation
+therefore still applies as an unconditional bound on the loss for
+\(v\) after imposing the first requirement. The degree fraction
+is at least \(a-E-10\cdot0.001037>0.483\).
+For any other root, exclude every fresh occurrence of a root
+mark and every repeated fresh mark. The loss is at most
+\(E+2\cdot0.704/11+21\cdot0.704^2/242<0.18\).
+These numbers refer to limiting degrees as the host order grows.
+
+On the other hand \(\pi_2(F)=0\), and the proposed formula
+gives \((1+z)^{-s}\) with
+\(sz+\binom{s}{2}z^2=1\). Since \(sz>0.732\), the formula
+gives less than \(0.482\). This verifies a strict counterexample
+with finite parameters.
+
+\section{A gap for the single edge}\label{sec:sep}
+
+Suppose \(F=E_k\) and let \(H\) admit no homomorphism from its
+suspension. Write \(u\) for the largest independent fraction in
+\(H\), and fix an independent set \(A\) of this size. Write
+\(\rho=k!\,|E(H)|/n^k\) for the probability that \(k\)
+independent uniform vertices form an edge. The probability of
+a nonedge with at least one position outside \(A\) is exactly
+\(1-\rho-u^k\), counting lists with repetitions as nonedges.
+
+\begin{lemma}\label{lem:external}
+For any integers \(h\ge\ell\) and \(d\ge j\) with \(h+d<k\),
+\begin{align}
+ 1-\rho-u^k
+ \ \ge\ &\left(\rho^\ell-\frac{\binom{\ell k}2}{n}\right)
+ \frac{(h)_\ell}{(\ell k)_\ell} \notag\\
+ &{}\cdot\bigl(1-G_{d,j}(1-u)\bigr)
+               \bigl(1-u^{k-h-d}\bigr).\label{eq:external}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Draw \(\ell\) independent lists of length \(k\), all positions
+independent and uniform. They give disjoint edges with probability
+at least the first parenthesis on the right. When this happens,
+choose one bad transversal, using only these lists. Such a
+transversal exists by Section~\ref{sec:skip}.
+
+Independently select \(h\) positions uniformly without replacement
+from the \(\ell k\) positions. The probability of keeping the
+entire chosen transversal is \((h)_\ell/(\ell k)_\ell\).
+Append \(d\) fresh draws and then another \(k-h-d\) fresh draws.
+The resulting list of length \(k\) has the original product law
+before conditioning on any success, because the indices selected
+in the first step are independent of the values in the lists.
+
+Condition on disjoint edges and retention of the transversal.
+Apply Lemma~\ref{lem:scan} to the first \(d\) fresh draws at
+that transversal. With probability at least
+\(1-G_{d,j}(1-u)\) they certify that the new list cannot be an
+edge, irrespective of its other entries. Independently, the
+last draws give a vertex outside \(A\) with probability
+\(1-u^{k-h-d}\). This proves~\eqref{eq:external}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sep}]
+We show that
+\[
+ \limsup_{s\to\infty}\tau_{\ell,s,j}(E_{\ell+s})<U_j(0).
+\]
+For fixed \(s\) take hosts tending to this suspension density
+as in Section~\ref{sec:skip}. Pass to limits of \(u,\rho\)
+as \(n\to\infty\), denoting them by \(u_s,\rho_s\). Write
+\(a_s=\tau_{\ell,s,j}(E_{\ell+s})\). We have
+\[
+ a_s\le\rho_s,\qquad
+ a_s\le 1-u_s^s,\qquad
+ a_s\le G_{s,j}(1-u_s).
+\]
+The first inequality is averaging and the next two follow from
+the proof of Theorem~\ref{th:finite}. For \(u_s=1\) the last
+one is automatic.
+
+Suppose \(a_s\to U_j(0)\) along a subsequence. Then
+\(s(1-u_s)\to c\), where \(\sum_{i=j}^\infty c^i/i!=1\).
+Indeed this sequence is bounded since otherwise the binomial
+lower tail would tend to zero along a further subsequence. At
+any subsequential limit \(y\), the two bounds become
+\(1-e^{-y}\) and \(\Prb\{\Pois(y)<j\}\). They cross uniquely
+at \(c>0\), and the smaller of them reaches \(U_j(0)\) only
+there. It follows that \(u_s^k\to e^{-c}=1-U_j(0)\). Hence the
+left side of~\eqref{eq:external}, after taking the host limit,
+tends to zero.
+
+But with \(h=\lfloor k/2\rfloor\) and \(d=\lfloor k/4\rfloor\)
+the lower limit of the right side is at least
+\[
+ U_j(0)^\ell(2\ell)^{-\ell}
+ \Prb\{\Pois(c/4)\ge j\}\,(1-e^{-c/4})>0.
+\]
+This contradiction proves the strict gap. Theorem~\ref{th:env}
+at zero now supplies the required \(F_s\).
+\end{proof}
+
+The distinction in Theorem~\ref{th:sep} concerns the structure
+of the root copies. In fact, for every \(F\) the suspension
+contains the suspension of one edge, by choosing an edge in each
+copy and retaining the corresponding subtrees. Thus the one-edge
+input always gives the smallest output. The exact value of this
+minimum for general \(t\ge\ell\), and the exact maximum at fixed
+finite \(s\), remain open here.
+
+\section*{Acknowledgment}
+I asked for a problem with a documented conjecture and earlier
+partial results, and for a stronger conclusion whenever the
+original question left room for one. In this problem that led
+to comparing inputs of equal density and to optimizing the
+output over all such inputs. Astra, an AI assistant from OpenAI,
+selected the conjecture, developed the constructions and proofs,
+checked the arguments and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{6bp}
+\raggedright
+
+\bibitem{ADLY}
+J. Ai, L. Ding, H. Liu, and H. Yang,
+Tree suspensions and transfer functions for single degree Turán
+spectra, preprint, 2026, \arxiv{2607.06518}.
+
+\bibitem{Erdos}
+P. Erdős, On extremal problems of graphs and generalized graphs,
+\emph{Israel J. Math.} \textbf{2} (1964), 183--190.
+
+\bibitem{LM}
+A. Lo and K. Markström, \(\ell\)-degree Turán density,
+\emph{SIAM J. Discrete Math.} \textbf{28} (2014), 1214--1225,
+\arxiv{1210.5726}.
+
+\bibitem{Dense}
+Y. Xiao and H. Yang, Denseness of single degree Turán spectra,
+preprint, 2026, \arxiv{2612.20082}.
+
+\bibitem{Fields}
+Y. Xiao and H. Yang, Prescribed number fields in single degree
+Turán spectra, preprint, 2026, \arxiv{2611.41011v2}.
+\end{thebibliography}
+\end{document}
